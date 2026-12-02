@@ -33,7 +33,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "✅ 已是最新，无需同步"
           else
-            git commit -m "sync: upstream imzyb/MiSub 2026-12-01"
+            git commit -m "sync: upstream imzyb/MiSub $(date -u +%F)"
             git push origin main
             echo "✅ 已推送，Cloudflare Pages 将自动重新构建"
           fi
