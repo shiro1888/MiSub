@@ -9,12 +9,17 @@ on:
 permissions:
   contents: write  # 允许 push 回 fork
 
+concurrency:
+  group: sync-misub
+  cancel-in-progress: false
+
 jobs:
   sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: 检出仓库
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
